@@ -259,6 +259,7 @@ pub enum Act {
     Pin(String),
     Unpin(String),
     StartPin(String, bool),
+    QuickLaunch(String, bool),
     StartTile(Tile),
     EditFolder(u32),
     Ungroup(u32),
@@ -582,6 +583,18 @@ pub enum Pill {
 /// Start, end, title, place, number of an own event, address of its video call.
 pub type Entry = (i64, i64, String, String, Option<usize>, Option<String>);
 
+#[derive(Clone, Copy, PartialEq)]
+pub enum QuickSource {
+    AllApps,
+    Shelf,
+}
+
+pub struct QuickDrag {
+    pub id: String,
+    pub source: QuickSource,
+    pub target: Option<usize>,
+}
+
 /// A tray icon on the pointer. The settings change when it is let go.
 pub struct TrayDrag {
     pub key: String,
@@ -755,6 +768,7 @@ pub struct State {
     /// The folders that are open in the list of all apps.
     pub open_folders: std::collections::BTreeSet<String>,
     pub pin_drag: Option<smooth_core::start::Drag>,
+    pub quick_drag: Option<QuickDrag>,
     /// What the list of copied things shows, and which part of them.
     pub clips: Vec<u64>,
     pub sort: Sort,
@@ -952,6 +966,7 @@ impl State {
             start_folder: None,
             open_folders: Default::default(),
             pin_drag: None,
+            quick_drag: None,
             clips: vec![],
             sort: Sort::All,
             selected: 0,

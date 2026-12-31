@@ -1458,6 +1458,7 @@ mod tests {
             "games.exes",
             "bar.pins",
             "bar.start_pins",
+            "bar.quick_launch",
             "bar.hidden_apps",
             "bar.always_show",
             "bar.icons",

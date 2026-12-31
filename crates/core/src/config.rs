@@ -548,6 +548,7 @@ pub struct Bar {
     /// Start follows the bar until its first edit.
     pub start_button: StartButton,
     pub start_pins: Option<crate::start::StartPins>,
+    pub quick_launch: crate::start::QuickLaunch,
     /// Persistent notification icon identities, in the order they were pinned: `guid:…`, or what `tray_key` says.
     pub tray_pins: Vec<String>,
     /// The others the way somebody has put them. New ones come last.
@@ -759,7 +760,7 @@ impl Bar {
         }
         self.screens.retain(|_, s| *s != OnScreen::default());
         let (pins, hidden, start) = (&self.pins, &self.hidden_apps, &self.start_pins);
-        self.profiles.retain(|id, _| pins.iter().flatten().chain(hidden).any(|p| p == id) || start.as_ref().is_some_and(|s| s.contains(id)));
+        self.profiles.retain(|id, _| pins.iter().flatten().chain(hidden).chain(self.quick_launch.ids()).any(|p| p == id) || start.as_ref().is_some_and(|s| s.contains(id)));
         for keys in [&mut self.tray_pins, &mut self.tray_order, &mut self.tray_hidden] {
             let mut seen = std::collections::HashSet::new();
             *keys = keys.iter().map(|k| lasting(k)).filter(|k| seen.insert(k.clone())).collect();
@@ -1181,6 +1182,7 @@ impl Default for Bar {
             start_button: StartButton::Smooth,
             profiles: BTreeMap::new(),
             start_pins: None,
+            quick_launch: Default::default(),
             tray_pins: vec![],
             tray_order: vec![],
             by_tray: vec![],
