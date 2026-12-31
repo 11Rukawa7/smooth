@@ -528,6 +528,7 @@ Could not be ejected = Neizdevās izstumt
 Something on {} may still be open = Diskā {} vēl var būt kaut kas atvērts
 Sticks and disks to eject = Izstumjamās zibatmiņas un diski
 A line for each one, only while it is plugged in = Rinda katram, tikai kamēr tas ir pieslēgts
+Show only running apps on the taskbar = Uzdevumjoslā rādīt tikai palaistās lietotnes
 Middle-click to close an app = Aizvērt lietotni ar vidējo klikšķi
 Closes all its windows instead of opening a new one = Aizver visus tās logus, nevis atver jaunu
 Several windows of an app = Vairāki lietotnes logi

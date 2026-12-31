@@ -532,6 +532,7 @@ Could not be ejected = خارج کردن ممکن نشد
 Something on {} may still be open = شاید چیزی روی {} هنوز باز باشد
 Sticks and disks to eject = فلش‌ها و دیسک‌های جداشدنی
 A line for each one, only while it is plugged in = یک سطر برای هر کدام، فقط تا وقتی متصل است
+Show only running apps on the taskbar = فقط برنامه‌های در حال اجرا را در نوار وظیفه نشان بده
 Middle-click to close an app = بستن برنامه با کلیک وسط
 Closes all its windows instead of opening a new one = به‌جای باز کردن پنجره جدید، همه پنجره‌های آن را می‌بندد
 Several windows of an app = چند پنجره از یک برنامه

@@ -527,6 +527,7 @@ Could not be ejected = Не вдалося витягти
 Something on {} may still be open = Можливо, на {} ще щось відкрито
 Sticks and disks to eject = Флешки й диски, які можна витягти
 A line for each one, only while it is plugged in = По рядку на кожен, лише поки він підключений
+Show only running apps on the taskbar = Показувати на панелі завдань лише запущені програми
 Middle-click to close an app = Закривати середньою кнопкою миші
 Closes all its windows instead of opening a new one = Закриває всі вікна замість відкриття нового
 Several windows of an app = Кілька вікон програми

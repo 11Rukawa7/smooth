@@ -529,6 +529,7 @@ Could not be ejected = Неуспешно изваждане
 Something on {} may still be open = Нещо на {} може още да е отворено
 Sticks and disks to eject = Флашки и дискове за изваждане
 A line for each one, only while it is plugged in = По един ред за всяко, само докато е включено
+Show only running apps on the taskbar = Показване само на работещите приложения в лентата на задачите
 Middle-click to close an app = Затваряне на приложение със среден клик
 Closes all its windows instead of opening a new one = Затваря всичките му прозорци, вместо да отвори нов
 Several windows of an app = Прозорци на приложение

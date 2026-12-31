@@ -527,6 +527,7 @@ Could not be ejected = Irrottaminen ei onnistunut
 Something on {} may still be open = Jotain voi olla vielä auki asemassa {}
 Sticks and disks to eject = Irrotettavat USB-tikut ja levyt
 A line for each one, only while it is plugged in = Rivi kullekin, vain kun se on kytkettynä
+Show only running apps on the taskbar = Näytä tehtäväpalkissa vain käynnissä olevat sovellukset
 Middle-click to close an app = Sulje sovellus keskipainikkeella
 Closes all its windows instead of opening a new one = Sulkee kaikki sen ikkunat uuden avaamisen sijaan
 Several windows of an app = Sovelluksen useat ikkunat

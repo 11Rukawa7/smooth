@@ -418,6 +418,7 @@ fn keys_of(p: Page) -> &'static [&'static str] {
             "bar.hop",
             "bar.round_icons",
             "bar.recycle_bin",
+            "bar.running_only",
             "bar.middle_click_closes",
             "bar.several",
             "bar.wheel",
@@ -916,6 +917,7 @@ fn apps(l: &mut List) {
     let st = l.ui.st;
     let cfg = &st.cfg;
     l.section(tr("On the bar"));
+    l.toggle(tr("Show only running apps on the taskbar"), "", cfg.bar.running_only, |c| c.bar.running_only ^= true);
     l.toggle(tr("Middle-click to close an app"), tr("Closes all its windows instead of opening a new one"), cfg.bar.middle_click_closes, |c| c.bar.middle_click_closes ^= true);
     l.pick(tr("Several windows of an app"), "", picks!(cfg.bar.several, bar.several; tr("Next one") => Several::Next, tr("Show all") => Several::Show, tr("An icon each") => Several::Apart));
     if cfg.bar.several == Several::Apart && !cfg.bar.edge.upright() {
@@ -1431,6 +1433,22 @@ fn short_url(u: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn running_only_can_be_found_toggled_and_reset_from_apps() {
+        use crate::ui::tests::{screen, state, Easel};
+        use smooth_core::edit::TextBox;
+
+        let mut st = state();
+        let easel = Easel::new();
+        st.drafts.insert(Field::Find, TextBox::new("running apps"));
+        let out = easel.draw(&st, screen(1080.0), (W - NAV, H), |ui| body(ui, Page::General));
+        let toggle = out.spots.iter().find(|s| s.label == tr("Show only running apps on the taskbar")).unwrap();
+        assert_eq!(toggle.role, Role::Toggle(false));
+        let Act::Set(change) = &toggle.act else { panic!("expected a setting") };
+        change(&mut st.cfg);
+        assert!(st.cfg.bar.running_only);
+        assert!(!st.cfg.reset(&reset(Page::Apps).1).bar.running_only);
+    }
     #[test]
     fn every_setting_is_on_one_page_or_stays_when_all_start_over() {
         // What people have put together themselves, or what is not on a page at all.

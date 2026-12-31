@@ -719,6 +719,11 @@ impl App {
         let mut whole = dirty == topic::ALL;
         for s in &mut self.screens {
             failed |= s.refresh(&self.st, self.motion, &self.shown, dirty).is_err();
+            if let Some(view) = self.st.app_views.get_mut(&s.m.id) {
+                if let Some(bar) = s.surface(Slot::Bar(Island::Apps)).filter(|b| b.what == What::Island(Island::Apps)) {
+                    view.resize(bar.page.out.app_strip.map_or(s.ctx.apps, |(_, count)| count), s.ctx.apps);
+                }
+            }
         }
         // The graphics device can be taken away at any time: a driver update, a crash, sleep.
         if failed && self.gfx.recover() {
@@ -2060,6 +2065,7 @@ impl App {
     }
     fn build(&mut self) -> Result<()> {
         self.screens.clear();
+        self.st.app_views.clear();
         // A game that changes the resolution brings us here while it has the screen.
         let full = wins::fullscreen(wins::foreground());
         for m in self.monitors() {

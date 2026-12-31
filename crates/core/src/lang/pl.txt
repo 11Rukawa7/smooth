@@ -522,6 +522,7 @@ Could not be ejected = Nie udało się wysunąć
 Something on {} may still be open = Na {} coś może być jeszcze otwarte
 Sticks and disks to eject = Pendrive’y i dyski do wysunięcia
 A line for each one, only while it is plugged in = Wiersz dla każdego, tylko gdy jest podłączony
+Show only running apps on the taskbar = Pokazuj na pasku zadań tylko uruchomione aplikacje
 Middle-click to close an app = Zamykaj aplikację środkowym przyciskiem myszy
 Closes all its windows instead of opening a new one = Zamyka wszystkie jej okna zamiast otwierać nowe
 Several windows of an app = Kilka okien jednej aplikacji

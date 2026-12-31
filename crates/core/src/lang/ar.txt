@@ -532,6 +532,7 @@ Could not be ejected = تعذّر الإخراج
 Something on {} may still be open = ربما لا يزال شيء مفتوحًا على {}
 Sticks and disks to eject = وحدات USB وأقراص للإخراج
 A line for each one, only while it is plugged in = سطر لكل منها أثناء توصيلها فقط
+Show only running apps on the taskbar = عرض التطبيقات قيد التشغيل فقط على شريط المهام
 Middle-click to close an app = إغلاق التطبيق بالزر الأوسط
 Closes all its windows instead of opening a new one = يغلق كل نوافذه بدلًا من فتح نافذة جديدة
 Several windows of an app = عند تعدد نوافذ التطبيق

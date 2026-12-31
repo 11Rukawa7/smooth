@@ -525,6 +525,7 @@ Could not be ejected = 꺼낼 수 없습니다
 Something on {} may still be open = {}에 아직 열려 있는 항목이 있을 수 있습니다
 Sticks and disks to eject = 꺼낼 수 있는 USB 메모리와 디스크
 A line for each one, only while it is plugged in = 연결되어 있는 동안에만 한 줄씩 표시합니다
+Show only running apps on the taskbar = 작업 표시줄에 실행 중인 앱만 표시
 Middle-click to close an app = 가운데 버튼으로 클릭해 앱 닫기
 Closes all its windows instead of opening a new one = 새 창을 여는 대신 앱의 모든 창을 닫습니다.
 Several windows of an app = 한 앱의 여러 창

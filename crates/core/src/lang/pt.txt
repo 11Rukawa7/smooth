@@ -527,6 +527,7 @@ Could not be ejected = Não foi possível ejetar
 Something on {} may still be open = Algo em {} ainda pode estar aberto
 Sticks and disks to eject = Pendrives e discos para ejetar
 A line for each one, only while it is plugged in = Uma linha para cada, só enquanto estiver conectado
+Show only running apps on the taskbar = Mostrar apenas as aplicações em execução na barra de tarefas
 Middle-click to close an app = Fechar aplicativo com o botão do meio
 Closes all its windows instead of opening a new one = Fecha todas as janelas dele em vez de abrir uma nova
 Several windows of an app = Várias janelas de um aplicativo

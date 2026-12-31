@@ -643,6 +643,8 @@ pub struct State {
     /// The numbers of apps from the Store.
     pub numbers: os::badges::Numbers,
     pub tasks: Vec<Task>,
+    /// 每屏独立的滚动位置只在会话内有效，不能混入固定顺序。
+    pub app_views: HashMap<isize, smooth_core::layout::AppViewport>,
     /// What the app whose menu is open offers in it.
     pub jumps: Vec<Group>,
     /// It runs without a window, but with an icon in the notification area.
@@ -870,6 +872,7 @@ impl State {
             numbers: Default::default(),
             agents: None,
             tasks: vec![],
+            app_views: HashMap::new(),
             jumps: vec![],
             in_tray: false,
             order: vec![],
@@ -1215,6 +1218,27 @@ impl State {
             all
         }
     }
+    /// 布局发生变化时，绘制和命中都先按新的可用宽度限制偏移量。
+    pub fn app_start(&self, ctx: crate::ui::Ctx, count: usize) -> f32 {
+        let start = self.app_views.get(&ctx.monitor).map_or(0.0, |view| view.start());
+        start.min(count.saturating_sub(ctx.apps) as f32)
+    }
+    /// 快捷键按应用编号，拆分窗口后要换算成实际按钮的位置。
+    pub fn reveal_app(&mut self, ctx: crate::ui::Ctx, app: &Task) -> bool {
+        let tasks = self.tasks_on(ctx.monitor);
+        // 与 turn_to 一致，当前应用再次激活时轮到最后面的窗口。按钮则按打开顺序排列。
+        let target = if self.cfg.bar.several != Several::Apart {
+            None
+        } else if app.windows.contains(&self.active) && !os::wins::minimized(self.active) {
+            app.windows.last()
+        } else {
+            app.windows.first()
+        };
+        let Some(index) = tasks.iter().position(|t| t.id == app.id && target.is_none_or(|w| t.windows.contains(w))) else { return false };
+        let view = self.app_views.entry(ctx.monitor).or_default();
+        view.resize(tasks.len(), ctx.apps);
+        view.reveal(index)
+    }
     /// The window that a button stands for, if each has its own.
     pub fn one(&self, t: &Task) -> Option<&os::wins::Win> {
         let w = t.windows.first().filter(|_| self.cfg.bar.several == Several::Apart)?;
@@ -1259,10 +1283,15 @@ impl State {
     }
     /// The apps of one screen.
     pub fn apps_on(&self, monitor: isize) -> Vec<Task> {
-        if !self.own_only(monitor) {
-            return self.tasks.clone();
+        let mut apps = if self.own_only(monitor) {
+            smooth_core::tasks::only(&self.tasks, monitor == self.main, |h| self.wins.iter().any(|w| w.hwnd == h && self.belongs(w, monitor)))
+        } else {
+            self.tasks.clone()
+        };
+        if self.cfg.bar.running_only {
+            apps.retain(Task::running);
         }
-        smooth_core::tasks::only(&self.tasks, monitor == self.main, |h| self.wins.iter().any(|w| w.hwnd == h && self.belongs(w, monitor)))
+        apps
     }
     /// The windows an app button of that screen stands for, front to back. If they are all elsewhere, those.
     /// Whether somebody who points at this app gets to see its windows.
@@ -1562,6 +1591,33 @@ pub mod tests {
         // An app is quiet with all of its senders, and one that is in no list goes by its own name.
         st.cfg.alerts.muted = vec!["Mail".into(), "Some.Program".into()];
         assert_eq!(["Mail", "Mail.Work", "Some.Program", "Chat"].map(|a| st.mutes(&note(1, a, "", 0))), [true, true, true, false]);
+    }
+    #[test]
+    fn running_only_follows_each_bar_without_changing_the_pins() {
+        let mut st = with(vec![]);
+        (st.main, st.bars) = (1, vec![1, 2]);
+        st.taskbar_pins = vec!["closed".into(), "other".into()];
+        st.tasks = vec![
+            Task { id: "closed".into(), windows: vec![], pinned: true },
+            Task { id: "other".into(), windows: vec![10], pinned: true },
+            Task { id: "here".into(), windows: vec![11, 12], pinned: false },
+            Task { id: "recent".into(), ..Default::default() },
+        ];
+        for (hwnd, monitor) in [(10, 2), (11, 1), (12, 1)] {
+            st.wins.push(os::wins::Win { hwnd, title: String::new(), aumid: String::new(), exe: String::new(), pid: 1, minimized: false, monitor });
+        }
+        let all = st.apps_on(1);
+        st.cfg.bar.running_only = true;
+        assert_eq!(st.apps_on(1), all[1..3]);
+        st.cfg.bar.apps_on = AppsOn::Own;
+        assert_eq!(st.apps_on(1), all[2..3]);
+        assert_eq!(st.apps_on(2), all[1..2]);
+        st.cfg.bar.several = Several::Apart;
+        assert_eq!(st.tasks_on(1).iter().map(|t| t.windows[0]).collect::<Vec<_>>(), [11, 12]);
+        st.cfg.bar.running_only = false;
+        st.cfg.bar.apps_on = AppsOn::Everywhere;
+        assert_eq!(st.apps_on(1), all);
+        assert_eq!(st.pins(), ["closed", "other"]);
     }
     #[test]
     fn a_second_screen_shows_what_is_on_it() {

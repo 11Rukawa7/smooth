@@ -1113,6 +1113,27 @@ impl App {
         }
         // Not those in a list, which has to scroll on when one of them comes along.
         let over = place.filter(|p| matches!(p, Place::Chrome(_))).and_then(|p| Some(self.screens[n].spot(slot, p)?.0.act.clone()));
+        // 保留用户选定的纵向滚轮操作。横向手势只在应用岛生效。
+        let bar = &self.st.cfg.bar;
+        let assigned = bar.scrolling == Scrolling::Desktops || bar.wheel != Wheel::Nothing && over.as_ref().is_some_and(|a| a.app().is_some());
+        if slot == Slot::Bar(Island::Apps) && (turn.horizontal || !assigned) && matches!(self.grab, Grab::None) {
+            if let Some((_, count)) = self.screens[n].surface(slot).and_then(|s| s.page.out.app_strip) {
+                let ctx = self.screens[n].ctx;
+                let animate = !self.motion.reduced && !self.st.saving();
+                let delta = if turn.horizontal && crate::layout::mirrored(&self.st) { -turn.delta } else { turn.delta };
+                let view = self.st.app_views.entry(ctx.monitor).or_default();
+                view.resize(count, ctx.apps);
+                if view.wheel(delta, turn.fine, Instant::now(), animate) {
+                    self.hide_tip();
+                    self.hover = None;
+                    self.dirty |= topic::APPS;
+                }
+                return;
+            }
+        }
+        if turn.horizontal {
+            return;
+        }
         if let Some(Act::Slide(s)) = over {
             if let Some(v) = self.stands(&s) {
                 self.turned += turn.delta;
@@ -1833,8 +1854,13 @@ impl App {
             Key::App(n, new) => {
                 // Counted along the bar of the main screen, whatever the others show.
                 let at = At { monitor: self.st.main, ..self.keyboard() };
-                if let Some(id) = self.st.apps_on(at.monitor).get(n).map(|t| t.id.clone()) {
-                    self.act(if new { Act::NewWindow(id) } else { Act::App(id) }, at);
+                if let Some(task) = self.st.apps_on(at.monitor).into_iter().nth(n) {
+                    if let Some(ctx) = self.screen(at.monitor).map(|s| s.ctx) {
+                        if self.st.reveal_app(ctx, &task) {
+                            self.dirty |= topic::APPS;
+                        }
+                    }
+                    self.act(if new { Act::NewWindow(task.id) } else { Act::App(task.id) }, at);
                 }
             }
             Key::VolumeUp => self.volume(2),

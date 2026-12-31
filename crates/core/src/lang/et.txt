@@ -526,6 +526,7 @@ Could not be ejected = Väljutamine ebaõnnestus
 Something on {} may still be open = Midagi võib kettal {} veel avatud olla
 Sticks and disks to eject = Väljutatavad mälupulgad ja kettad
 A line for each one, only while it is plugged in = Rida iga seadme kohta, ainult siis, kui see on ühendatud
+Show only running apps on the taskbar = Kuva tegumiribal ainult töötavad rakendused
 Middle-click to close an app = Sule rakendus keskklõpsuga
 Closes all its windows instead of opening a new one = Sulgeb kõik selle aknad, mitte ei ava uut
 Several windows of an app = Rakenduse mitu akent

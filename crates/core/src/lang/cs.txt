@@ -523,6 +523,7 @@ Could not be ejected = Nelze vysunout
 Something on {} may still be open = Na {} může být ještě něco otevřené
 Sticks and disks to eject = Flash disky a disky k vysunutí
 A line for each one, only while it is plugged in = Řádek pro každý, jen dokud je připojený
+Show only running apps on the taskbar = Na hlavním panelu zobrazovat jen spuštěné aplikace
 Middle-click to close an app = Zavřít aplikaci prostředním tlačítkem
 Closes all its windows instead of opening a new one = Zavře všechna její okna místo otevření nového
 Several windows of an app = Více oken jedné aplikace

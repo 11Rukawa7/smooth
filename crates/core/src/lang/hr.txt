@@ -529,6 +529,7 @@ Could not be ejected = Izbacivanje nije uspjelo
 Something on {} may still be open = Nešto na {} možda je još otvoreno
 Sticks and disks to eject = USB stickovi i diskovi za izbacivanje
 A line for each one, only while it is plugged in = Redak za svaki, samo dok je priključen
+Show only running apps on the taskbar = Na programskoj traci prikaži samo pokrenute aplikacije
 Middle-click to close an app = Srednji klik zatvara aplikaciju
 Closes all its windows instead of opening a new one = Zatvara sve njezine prozore umjesto otvaranja novog
 Several windows of an app = Više prozora iste aplikacije

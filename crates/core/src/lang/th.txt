@@ -527,6 +527,7 @@ Could not be ejected = ไม่สามารถนำออกได้
 Something on {} may still be open = อาจยังมีบางอย่างบน {} เปิดอยู่
 Sticks and disks to eject = แฟลชไดรฟ์และดิสก์ที่นำออกได้
 A line for each one, only while it is plugged in = หนึ่งบรรทัดต่อหนึ่งอุปกรณ์ เฉพาะขณะที่เสียบอยู่
+Show only running apps on the taskbar = แสดงเฉพาะแอปที่กำลังทำงานบนแถบงาน
 Middle-click to close an app = คลิกปุ่มกลางของเมาส์เพื่อปิดแอป
 Closes all its windows instead of opening a new one = ปิดหน้าต่างทั้งหมดของแอปแทนการเปิดหน้าต่างใหม่
 Several windows of an app = แอปที่มีหลายหน้าต่าง

@@ -507,6 +507,7 @@ pub struct Bar {
     pub round_icons: bool,
     /// Behind the apps.
     pub recycle_bin: bool,
+    pub running_only: bool,
     pub middle_click_closes: bool,
     pub several: Several,
     pub wheel: Wheel,
@@ -1152,6 +1153,7 @@ impl Default for Bar {
             hop: true,
             round_icons: false,
             recycle_bin: false,
+            running_only: false,
             middle_click_closes: false,
             several: Several::Next,
             wheel: Wheel::Nothing,
@@ -1581,6 +1583,20 @@ mod tests {
         let c = Config::parse(&toml::to_string_pretty(&c).unwrap());
         assert_eq!((c.status.hidden, c.status.seconds), (vec![Symbol::Sound], true));
         assert_eq!(Config::parse("[status]\nhidden = [\"toaster\"]\nseconds = true").status, Status { seconds: true, ..Default::default() });
+    }
+    #[test]
+    fn running_only_survives_a_restart_without_changing_pins() {
+        let old = Config::parse("[bar]\npins = [\"Mail\"]\nrecent = 2");
+        assert!(!old.bar.running_only);
+        let enabled = old.with("bar.running_only = true").unwrap();
+        let path = std::env::temp_dir().join(format!("smooth-running-only-{}.toml", std::process::id()));
+        let writer = crate::store::Writer::new(|_| panic!("could not write settings"));
+        writer.write(path.clone(), enabled.text().unwrap().into_bytes(), |b| b).unwrap();
+        writer.finish();
+        let saved = Config::load(&path);
+        std::fs::remove_file(path).unwrap();
+        assert!(saved.bar.running_only);
+        assert_eq!(saved.reset(&["bar.running_only"]), old);
     }
     #[test]
     fn middle_click_keeps_the_old_default_and_remembers_the_choice() {

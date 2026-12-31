@@ -528,6 +528,7 @@ Could not be ejected = Nepavyko išstumti
 Something on {} may still be open = Galbūt kas nors iš {} dar atverta
 Sticks and disks to eject = USB atmintinės ir diskai, kuriuos galima išstumti
 A line for each one, only while it is plugged in = Po eilutę kiekvienam, tik kol prijungtas
+Show only running apps on the taskbar = Užduočių juostoje rodyti tik veikiančias programas
 Middle-click to close an app = Uždaryti programą viduriniu mygtuku
 Closes all its windows instead of opening a new one = Uždaro visus jos langus, o ne atidaro naują
 Several windows of an app = Keli programos langai
